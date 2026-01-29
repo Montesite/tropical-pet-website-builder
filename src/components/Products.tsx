@@ -1,0 +1,99 @@
+import { Package, Palette, Tag, Truck, CheckCircle } from "lucide-react";
+
+const features = [
+  {
+    icon: Package,
+    title: "Garrafas PET",
+    description: "Fabricação de garrafas PET em diversos tamanhos e formatos para atender às necessidades do seu negócio.",
+  },
+  {
+    icon: Palette,
+    title: "Embalagens exclusivas",
+    description: "Desenvolvemos embalagens personalizadas e exclusivas para destacar sua marca no mercado.",
+  },
+  {
+    icon: Tag,
+    title: "Rotulagem",
+    description: "Serviço completo de rotulagem dos nossos produtos, pronto para comercialização.",
+  },
+  {
+    icon: Truck,
+    title: "Atendimento exclusivo",
+    description: "Cada cliente é único. Oferecemos atendimento personalizado para entender e atender suas demandas.",
+  },
+];
+
+const benefits = [
+  "Preços competitivos",
+  "Alta qualidade garantida",
+  "Prazos de entrega cumpridos",
+  "Suporte técnico especializado",
+  "Personalização sob medida",
+  "Parceria de longo prazo",
+];
+
+const Products = () => {
+  return (
+    <section id="produtos" className="py-20 lg:py-28 bg-secondary/30">
+      <div className="container mx-auto px-4">
+        {/* Header da seção */}
+        <div className="text-center mb-16">
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-4">
+            O que oferecemos
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
+            Produtos e serviços
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Soluções completas em embalagens PET para impulsionar seu negócio com qualidade e eficiência.
+          </p>
+        </div>
+
+        {/* Grid de produtos */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="group p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300"
+            >
+              <div className="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <feature.icon className="w-7 h-7" />
+              </div>
+              <h3 className="font-heading font-bold text-xl text-foreground mb-3">
+                {feature.title}
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Benefícios */}
+        <div className="bg-gradient-tropical rounded-3xl p-8 md:p-12 text-primary-foreground">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-heading font-bold mb-4">
+                Por que escolher a Tropical Pet?
+              </h3>
+              <p className="text-primary-foreground/80 text-lg">
+                Combinamos experiência, qualidade e compromisso para entregar as melhores 
+                soluções em embalagens PET do mercado.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {benefits.map((benefit, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary-foreground/90 flex-shrink-0" />
+                  <span className="text-primary-foreground/90">{benefit}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Products;
