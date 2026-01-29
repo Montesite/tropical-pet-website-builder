@@ -1,4 +1,5 @@
 import { Utensils, Wine, Sparkles, FlaskConical, Factory, MoreHorizontal } from "lucide-react";
+import segmentsBeverage from "@/assets/segments-beverage.jpg";
 
 const segments = [
   {
@@ -35,7 +36,7 @@ const segments = [
 
 const Segments = () => {
   return (
-    <section id="segmentos" className="py-20 lg:py-28 bg-background">
+    <section id="segmentos" className="py-20 lg:py-28 bg-background overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Header da seção */}
         <div className="text-center mb-16">
@@ -50,29 +51,43 @@ const Segments = () => {
           </p>
         </div>
 
-        {/* Grid de segmentos */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {segments.map((segment, index) => (
-            <div
-              key={index}
-              className="group relative p-8 rounded-2xl border border-border bg-background overflow-hidden hover:border-primary/40 transition-all duration-300"
-            >
-              {/* Background decorativo */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
-              
-              <div className="relative">
-                <div className="w-12 h-12 rounded-xl bg-secondary text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <segment.icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-heading font-bold text-xl text-foreground mb-3">
-                  {segment.title}
-                </h3>
-                <p className="text-muted-foreground">
-                  {segment.description}
-                </p>
-              </div>
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Imagem */}
+          <div className="relative">
+            <div className="rounded-2xl overflow-hidden shadow-lg">
+              <img
+                src={segmentsBeverage}
+                alt="Linha de produção de garrafas PET para bebidas"
+                className="w-full h-[450px] object-cover"
+              />
             </div>
-          ))}
+            {/* Decoração */}
+            <div className="absolute -z-10 -bottom-4 -left-4 w-full h-full bg-primary/20 rounded-2xl" />
+          </div>
+
+          {/* Grid de segmentos */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            {segments.map((segment, index) => (
+              <div
+                key={index}
+                className="group relative p-6 rounded-xl border border-border bg-background overflow-hidden hover:border-primary/40 hover:shadow-md transition-all duration-300"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-secondary text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <segment.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-bold text-foreground mb-1">
+                      {segment.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm">
+                      {segment.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* CTA */}

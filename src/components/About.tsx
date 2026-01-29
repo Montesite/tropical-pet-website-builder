@@ -1,4 +1,5 @@
 import { Target, Eye, Heart, Calendar, Award, Users } from "lucide-react";
+import aboutFactory from "@/assets/about-factory.jpg";
 
 const stats = [
   { icon: Calendar, value: "Desde 2021", label: "No mercado" },
@@ -24,9 +25,26 @@ const About = () => {
         </div>
 
         {/* Conteúdo principal */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16">
-          {/* Texto */}
-          <div className="space-y-6">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
+          {/* Imagem da fábrica */}
+          <div className="relative order-2 lg:order-1">
+            <div className="relative rounded-2xl overflow-hidden shadow-lg">
+              <img
+                src={aboutFactory}
+                alt="Fábrica de garrafas PET - Tropical Pet Industria"
+                className="w-full h-[400px] object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-tropical-black/40 to-transparent" />
+            </div>
+            {/* Card flutuante */}
+            <div className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground p-6 rounded-2xl shadow-tropical hidden md:block">
+              <div className="text-3xl font-bold">+4</div>
+              <div className="text-sm opacity-90">Anos de experiência</div>
+            </div>
+          </div>
+
+          {/* Texto e valores */}
+          <div className="space-y-6 order-1 lg:order-2">
             <div className="prose prose-lg">
               <p className="text-foreground/80 text-lg leading-relaxed">
                 Somos uma indústria de garrafa PET onde nosso foco é a <strong className="text-primary">qualidade e o preço</strong>. 
@@ -53,57 +71,57 @@ const About = () => {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Cards de Missão, Visão, Valores */}
-          <div className="space-y-4">
-            <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <Target className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-foreground mb-2">
-                    Nossa missão
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Fornecer embalagens PET de alta qualidade com preços competitivos, 
-                    contribuindo para o sucesso dos nossos parceiros comerciais.
-                  </p>
-                </div>
+        {/* Cards de Missão, Visão, Valores */}
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Target className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  Nossa missão
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  Fornecer embalagens PET de alta qualidade com preços competitivos, 
+                  contribuindo para o sucesso dos nossos parceiros.
+                </p>
               </div>
             </div>
+          </div>
 
-            <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <Eye className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-foreground mb-2">
-                    Nossa visão
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Ser referência no mercado de embalagens PET, reconhecida pela excelência 
-                    em produtos e atendimento personalizado.
-                  </p>
-                </div>
+          <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Eye className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  Nossa visão
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  Ser referência no mercado de embalagens PET, reconhecida pela excelência 
+                  em produtos e atendimento personalizado.
+                </p>
               </div>
             </div>
+          </div>
 
-            <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <Heart className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-foreground mb-2">
-                    Nossos valores
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Qualidade, transparência, compromisso com prazos, atendimento exclusivo 
-                    e construção de parcerias duradouras.
-                  </p>
-                </div>
+          <div className="group p-6 rounded-2xl card-gradient border border-border hover:shadow-md transition-all duration-300">
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Heart className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  Nossos valores
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  Qualidade, transparência, compromisso com prazos, atendimento exclusivo 
+                  e construção de parcerias duradouras.
+                </p>
               </div>
             </div>
           </div>

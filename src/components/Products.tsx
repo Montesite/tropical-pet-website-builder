@@ -1,4 +1,6 @@
 import { Package, Palette, Tag, Truck, CheckCircle } from "lucide-react";
+import productsBottles from "@/assets/products-bottles.jpg";
+import customLabels from "@/assets/custom-labels.jpg";
 
 const features = [
   {
@@ -47,6 +49,34 @@ const Products = () => {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Soluções completas em embalagens PET para impulsionar seu negócio com qualidade e eficiência.
           </p>
+        </div>
+
+        {/* Grid de imagens dos produtos */}
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          <div className="relative rounded-2xl overflow-hidden group">
+            <img
+              src={productsBottles}
+              alt="Variedade de garrafas PET fabricadas pela Tropical Pet"
+              className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-tropical-black/70 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 text-primary-foreground">
+              <h3 className="font-heading font-bold text-xl">Variedade de formatos</h3>
+              <p className="text-sm opacity-90">Garrafas para todos os segmentos</p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden group">
+            <img
+              src={customLabels}
+              alt="Garrafas com rótulos personalizados"
+              className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-tropical-black/70 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 text-primary-foreground">
+              <h3 className="font-heading font-bold text-xl">Rotulagem profissional</h3>
+              <p className="text-sm opacity-90">Destaque sua marca no mercado</p>
+            </div>
+          </div>
         </div>
 
         {/* Grid de produtos */}
