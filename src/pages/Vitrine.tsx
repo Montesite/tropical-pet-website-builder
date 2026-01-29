@@ -19,8 +19,7 @@ const Vitrine = () => {
   useEffect(() => {
     const calculateHeight = () => {
       const headerHeight = 80;
-      const badgeHeight = 63;
-      const availableHeight = window.innerHeight - headerHeight - badgeHeight;
+      const availableHeight = window.innerHeight - headerHeight;
       setIframeHeight(availableHeight);
     };
 
@@ -154,9 +153,6 @@ const Vitrine = () => {
           title="Vitrine Tropical Pet"
         />
       </div>
-
-      {/* Badge MonteSite - 63px */}
-      <div id="montesite-footer-badge" className="h-[63px] flex-shrink-0" />
     </div>
   );
 };
