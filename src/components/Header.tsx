@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import logoHeader from "@/assets/logo-header.png";
 
 const navItems = [
-  { label: "Início", href: "#inicio" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Produtos", href: "#produtos" },
-  { label: "Segmentos", href: "#segmentos" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "#inicio", isAnchor: true },
+  { label: "Sobre", href: "#sobre", isAnchor: true },
+  { label: "Produtos", href: "#produtos", isAnchor: true },
+  { label: "Segmentos", href: "#segmentos", isAnchor: true },
+  { label: "Vitrine", href: "/vitrine", isAnchor: false },
+  { label: "Contato", href: "#contato", isAnchor: true },
 ];
 
 const Header = () => {
@@ -65,18 +67,29 @@ const Header = () => {
           <ul className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className={`font-medium transition-colors duration-200 hover:text-primary ${
-                    isScrolled ? "text-foreground" : "text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </a>
+                {item.isAnchor ? (
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    className={`font-medium transition-colors duration-200 hover:text-primary ${
+                      isScrolled ? "text-foreground" : "text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    to={item.href}
+                    className={`font-medium transition-colors duration-200 hover:text-primary ${
+                      isScrolled ? "text-foreground" : "text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -112,16 +125,26 @@ const Header = () => {
           <ul className="flex flex-col py-4">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className="block px-6 py-3 font-medium text-foreground hover:bg-secondary hover:text-primary transition-colors"
-                >
-                  {item.label}
-                </a>
+                {item.isAnchor ? (
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    className="block px-6 py-3 font-medium text-foreground hover:bg-secondary hover:text-primary transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    to={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block px-6 py-3 font-medium text-foreground hover:bg-secondary hover:text-primary transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li className="px-6 py-3">
