@@ -29,9 +29,19 @@ const Vitrine = () => {
     // Prevenir scroll na página
     document.body.style.overflow = "hidden";
     
+    // Esconder o badge do MonteSite na página da vitrine
+    const badge = document.getElementById("montesite-footer-badge");
+    if (badge) {
+      badge.style.display = "none";
+    }
+    
     return () => {
       window.removeEventListener("resize", calculateHeight);
       document.body.style.overflow = "";
+      // Mostrar o badge novamente ao sair da página
+      if (badge) {
+        badge.style.display = "";
+      }
     };
   }, []);
 
