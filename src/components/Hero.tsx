@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
 
@@ -46,7 +47,7 @@ const Hero = () => {
               Fabricação de garrafas PET com excelência em qualidade e preço competitivo. 
               Embalagens exclusivas e atendimento personalizado para cada parceiro.
             </h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start flex-wrap">
               <a
                 href="https://wa.me/5599999999999"
                 target="_blank"
@@ -56,6 +57,13 @@ const Hero = () => {
                 Seja nosso parceiro
                 <ArrowRight size={20} />
               </a>
+              <Link
+                to="/vitrine"
+                className="inline-flex items-center justify-center gap-2 bg-primary-foreground text-accent px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-secondary hover:text-primary hover:shadow-lg"
+              >
+                <ShoppingBag size={20} />
+                Ver vitrine
+              </Link>
               <button
                 onClick={handleScrollToContact}
                 className="inline-flex items-center justify-center gap-2 bg-primary-foreground/15 text-primary-foreground border-2 border-primary-foreground/40 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-primary-foreground/25 hover:border-primary-foreground/60"

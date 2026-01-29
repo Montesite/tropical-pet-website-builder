@@ -1,4 +1,5 @@
-import { Package, Palette, Tag, Truck, CheckCircle } from "lucide-react";
+import { Package, Palette, Tag, Truck, CheckCircle, ShoppingBag, ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import productsBottles from "@/assets/products-bottles.jpg";
 import customLabels from "@/assets/custom-labels.jpg";
 
@@ -97,6 +98,68 @@ const Products = () => {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* CTA Vitrine - Seção Destacada */}
+        <div className="relative mb-16 rounded-3xl overflow-hidden">
+          {/* Background com gradiente animado */}
+          <div className="absolute inset-0 bg-gradient-to-r from-accent via-primary to-tropical-green-light opacity-90" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
+          
+          <div className="relative p-8 md:p-12 lg:p-16">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              {/* Conteúdo */}
+              <div className="text-primary-foreground">
+                <div className="inline-flex items-center gap-2 bg-primary-foreground/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+                  <Sparkles className="w-4 h-4" />
+                  <span className="text-sm font-medium">Novidade</span>
+                </div>
+                <h3 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+                  Conheça nossa vitrine online
+                </h3>
+                <p className="text-primary-foreground/90 text-lg mb-6 leading-relaxed">
+                  Explore nosso catálogo completo de garrafas PET! Na nossa vitrine você encontra 
+                  todos os modelos, tamanhos e especificações dos nossos produtos. 
+                  Faça seu pedido de forma rápida e prática.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-primary-foreground/90" />
+                    <span>Catálogo completo de produtos</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-primary-foreground/90" />
+                    <span>Preços atualizados</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-primary-foreground/90" />
+                    <span>Pedidos online simplificados</span>
+                  </li>
+                </ul>
+                <Link
+                  to="/vitrine"
+                  className="inline-flex items-center gap-3 bg-primary-foreground text-accent px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:bg-secondary hover:text-primary hover:shadow-xl group"
+                >
+                  <ShoppingBag className="w-6 h-6" />
+                  Acessar vitrine
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Ilustração/Ícone decorativo */}
+              <div className="hidden lg:flex justify-center items-center">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-primary-foreground/10 rounded-full blur-3xl scale-150" />
+                  <div className="relative bg-primary-foreground/20 backdrop-blur-sm p-12 rounded-3xl border border-primary-foreground/30">
+                    <ShoppingBag className="w-32 h-32 text-primary-foreground" strokeWidth={1} />
+                  </div>
+                  {/* Elementos decorativos */}
+                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary-foreground/30 rounded-full animate-pulse" />
+                  <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-primary-foreground/20 rounded-full animate-pulse delay-300" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Benefícios */}
