@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logoHeader from "@/assets/logo-header.png";
 
 const navItems = [
   { label: "Início", href: "#inicio" },
@@ -55,9 +55,9 @@ const Header = () => {
             className="flex items-center gap-3"
           >
             <img
-              src={logo}
+              src={logoHeader}
               alt="Tropical Pet Industria - Logo"
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </a>
 
