@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import logo from "@/assets/logo.png";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
   const handleScrollToContact = () => {
@@ -19,13 +20,19 @@ const Hero = () => {
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
-      {/* Background com gradiente */}
-      <div className="absolute inset-0 bg-gradient-hero" />
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      />
+      
+      {/* Overlay com gradiente */}
+      <div className="absolute inset-0 bg-gradient-to-r from-tropical-black/90 via-tropical-black/75 to-tropical-black/60" />
       
       {/* Padrão decorativo */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-tropical-green-light rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-tropical-mint rounded-full blur-3xl" />
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/50 rounded-full blur-3xl" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -44,7 +51,7 @@ const Hero = () => {
                 href="https://wa.me/5599999999999"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-primary-foreground text-accent px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-secondary hover:text-primary hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-tropical"
               >
                 Seja nosso parceiro
                 <ArrowRight size={20} />
@@ -61,7 +68,7 @@ const Hero = () => {
           {/* Logo/Imagem */}
           <div className="flex-1 flex justify-center lg:justify-end animate-float">
             <div className="relative">
-              <div className="absolute inset-0 bg-primary-foreground/20 rounded-full blur-3xl scale-110" />
+              <div className="absolute inset-0 bg-primary/30 rounded-full blur-3xl scale-110" />
               <img
                 src={logo}
                 alt="Tropical Pet Industria - Indústria de embalagens PET"
