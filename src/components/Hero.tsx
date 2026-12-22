@@ -49,7 +49,7 @@ const Hero = () => {
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start flex-wrap">
               <a
-                href="https://wa.me/5599999999999"
+                href="https://wa.me/5521990415045"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-tropical"
